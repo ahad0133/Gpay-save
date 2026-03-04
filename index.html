@@ -1,0 +1,399 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pixelchk gpay auth · clean with icons</title>
+    <!-- modern fonts & lucide icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(145deg, #f1f5f9 0%, #e6ecf4 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            color: #1e293b;
+        }
+
+        .card {
+            max-width: 500px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 36px;
+            box-shadow: 0 25px 45px -18px #1e293b40, 0 4px 12px rgba(0,0,0,0.02);
+            padding: 2.2rem 2.2rem 2.2rem;
+            border: 1px solid #e9edf3;
+            transition: all 0.2s;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+        .header-icon {
+            width: 32px;
+            height: 32px;
+            color: #2563eb;
+        }
+        h2 {
+            font-weight: 600;
+            font-size: 1.8rem;
+            letter-spacing: -0.02em;
+            color: #0f172a;
+        }
+
+        .sub {
+            font-size: 0.85rem;
+            color: #475569;
+            margin-bottom: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #f8fafc;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            width: fit-content;
+            border: 1px solid #e2e8f0;
+        }
+        .sub i {
+            width: 16px;
+            height: 16px;
+            color: #2563eb;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+        .input-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 0.4rem;
+        }
+        .input-label i {
+            width: 18px;
+            height: 18px;
+            color: #2563eb;
+        }
+
+        .field {
+            width: 100%;
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 0.9rem 1.2rem;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.15s;
+            color: #0f172a;
+            font-weight: 500;
+            font-family: 'Inter', monospace;
+        }
+        .field:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px #2563eb1a;
+        }
+        .field::placeholder {
+            color: #94a3b8;
+            font-weight: 400;
+            font-size: 0.9rem;
+        }
+
+        .row {
+            display: flex;
+            gap: 1rem;
+        }
+        .row .input-group {
+            flex: 1;
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin: 2rem 0 1.5rem;
+        }
+        .btn {
+            flex: 1 1 auto;
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 40px;
+            padding: 0.85rem 1rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #1e293b;
+            cursor: pointer;
+            transition: 0.12s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            min-width: 130px;
+            font-family: 'Inter', sans-serif;
+        }
+        .btn i {
+            width: 18px;
+            height: 18px;
+            color: #2563eb;
+        }
+        .btn:hover {
+            background: #f8fafc;
+            border-color: #2563eb;
+            color: #0f172a;
+        }
+        .btn-primary {
+            background: #0f172a;
+            border-color: #0f172a;
+            color: white;
+        }
+        .btn-primary i {
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #1e293b;
+            border-color: #1e293b;
+        }
+
+        .status {
+            background: #f8fafc;
+            border-radius: 30px;
+            padding: 1rem 1.5rem;
+            border: 1px solid #e2e8f0;
+            color: #334155;
+            font-weight: 500;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+        .status.success {
+            background: #f0fdf4;
+            border-color: #86efac;
+            color: #14532d;
+        }
+        .status.failed {
+            background: #fef2f2;
+            border-color: #fecaca;
+            color: #991b1b;
+        }
+        .status i {
+            width: 22px;
+            height: 22px;
+        }
+
+        .footer {
+            margin-top: 1.5rem;
+            font-size: 0.7rem;
+            color: #64748b;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 1.2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .footer i {
+            width: 12px;
+            height: 12px;
+            color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <!-- header with icon -->
+        <div class="header">
+            <i data-lucide="contact" class="header-icon"></i>
+            <h2>pixelchk gpay auth</h2>
+        </div>
+
+        <!-- subtle info line -->
+        <div class="sub">
+            <i data-lucide="circle-check"></i>
+            <span>Use high quality bins for great hits</span>
+        </div>
+
+        <!-- main form (empty) -->
+        <form id="payment-form">
+            <div class="input-group">
+                <div class="input-label">
+                    <i data-lucide="credit-card"></i>
+                    <label for="card-number">Card number</label>
+                </div>
+                <input type="text" class="field" id="card-number" placeholder="1234 5678 9012 3456" autocomplete="off" required="">
+            </div>
+
+            <div class="row">
+                <div class="input-group">
+                    <div class="input-label">
+                        <i data-lucide="calendar"></i>
+                        <label for="exp-month">Month</label>
+                    </div>
+                    <input type="text" class="field" id="exp-month" placeholder="MM" required="">
+                </div>
+                <div class="input-group">
+                    <div class="input-label">
+                        <i data-lucide="calendar"></i>
+                        <label for="exp-year">Year</label>
+                    </div>
+                    <input type="text" class="field" id="exp-year" placeholder="YYYY" required="">
+                </div>
+            </div>
+
+            <!-- three buttons with icons -->
+            <div class="button-group">
+                <button type="submit" class="btn btn-primary" id="submit-btn">
+                    <i data-lucide="plus-circle"></i> Add card to gpay
+                </button>
+
+                <a href="https://poshmark.com/listing/698379889936d63f3595afb8/guest_buy?size=2" target="_blank" class="btn">
+                    <i data-lucide="shield"></i> check gpay status
+                </a>
+            </div>
+        </form>
+
+        <!-- status panel -->
+        <div class="status" id="status-panel">
+            <i data-lucide="info" id="status-icon"></i>
+            <span id="status-message"></span>
+        </div>
+
+        <div class="footer">
+            <i data-lucide="check-circle"></i>
+            <span>gpay → card saver</span>
+        </div>
+    </div>
+
+    <!-- lucide icons init -->
+    <script>
+        lucide.createIcons();
+    </script>
+
+    <script>
+        (function() {
+            // stripe test key (same as curl)
+            const STRIPE_TEST_KEY = 'sk_test_26PHem9AhJZvU623DfE1x4sd';
+
+            const form = document.getElementById('payment-form');
+            const numberInput = document.getElementById('card-number');
+            const monthInput = document.getElementById('exp-month');
+            const yearInput = document.getElementById('exp-year');
+            const submitBtn = document.getElementById('submit-btn');
+            const statusPanel = document.getElementById('status-panel');
+            const statusIcon = document.getElementById('status-icon');
+            const statusMessage = document.getElementById('status-message');
+
+            function setStatus(type, msg) {
+                statusPanel.classList.remove('success', 'failed');
+                if (type === 'success') {
+                    statusPanel.classList.add('success');
+                    statusIcon.setAttribute('data-lucide', 'check-circle');
+                } else if (type === 'failed') {
+                    statusPanel.classList.add('failed');
+                    statusIcon.setAttribute('data-lucide', 'alert-circle');
+                } else {
+                    statusIcon.setAttribute('data-lucide', 'info');
+                }
+                statusMessage.innerText = msg;
+                lucide.createIcons(); // refresh icon
+            }
+
+            function clearForm() {
+                numberInput.value = '';
+                monthInput.value = '';
+                yearInput.value = '';
+            }
+
+            async function handleSubmit(e) {
+                e.preventDefault();
+
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i data-lucide="loader"></i> adding...';
+                lucide.createIcons();
+
+                setStatus('neutral', 'sending request...');
+
+                const cardNumber = numberInput.value.trim().replace(/\s+/g, '');
+                const expMonth = monthInput.value.trim();
+                const expYear = yearInput.value.trim();
+
+                if (!cardNumber || !expMonth || !expYear) {
+                    setStatus('failed', 'please fill all fields');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i data-lucide="plus-circle"></i> Add card to gpay';
+                    lucide.createIcons();
+                    return;
+                }
+
+                const formData = new URLSearchParams();
+                formData.append('card[number]', cardNumber);
+                formData.append('card[exp_month]', expMonth);
+                formData.append('card[exp_year]', expYear);
+                // no cvv
+
+                try {
+                    const response = await fetch('https://api.stripe.com/v1/tokens', {
+                        method: 'POST',
+                        headers: {
+                            'Authorization': 'Basic ' + btoa(STRIPE_TEST_KEY + ':'),
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                        },
+                        body: formData
+                    });
+
+                    const data = await response.json();
+                    const httpStatus = response.status;
+
+                    if (httpStatus === 200 || httpStatus === 401) {
+                        setStatus('success', 'Successful save the card now !');
+
+                        setTimeout(() => {
+                            clearForm();
+                            location.reload();
+                        }, 1400);
+                    } else {
+                        const errMsg = data.error ? data.error.message : 'unknown error';
+                        setStatus('failed', `failed: ${errMsg}`);
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = '<i data-lucide="plus-circle"></i> Add card to gpay';
+                        lucide.createIcons();
+                    }
+                } catch (error) {
+                    console.warn(error);
+                    setStatus('failed', 'network error');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i data-lucide="plus-circle"></i> Add card to gpay';
+                    lucide.createIcons();
+                }
+            }
+
+            form.addEventListener('submit', handleSubmit);
+
+            window.addEventListener('load', () => {
+                clearForm();
+                setStatus('neutral', '');
+                statusMessage.innerText = '';
+                lucide.createIcons();
+            });
+        })();
+    </script>
+
+</body></html>
